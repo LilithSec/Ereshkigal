@@ -4,16 +4,14 @@ Ereshkigal is the Sumerian goddess of Kur, the underworld. She decides
 who is sent below, how long they stay, and who is permitted to return
 to the world above.
 
-In the world above, Ereshkigal is a ban manager for firewalls, in the
-same family as fail2ban. An `ereshkigal` manager daemon rules over
-every `kur` beneath it, each kur an underworld of its own holding the
-IPs banished to it. Inside each sits a single
+In the world above, Ereshkigal is a ban manager for firewalls, sorta akin to fail2ban, but
+just handling the FW stuff and not log stuff. An `ereshkigal` manager daemon rules over
+every `kur` beneath it, each kur an underworld of its own holding the IPs banished to
+it. Inside each sits a single
 [Net::Firewall::BlockerHelper](https://metacpan.org/pod/Net::Firewall::BlockerHelper)
-instance, which does the actual talking to the firewall — one of 36
-backends, from local packet filters (pf, ipfw, iptables, nftables...)
-through network gear and cloud edges to a dummy for testing.
-
-Sending an IP below and calling it back looks like this...
+instance, which does the actual talking to the firewall — one of 36 backends, from local
+packet filters (pf, ipfw, iptables, nftables...) through network gear and cloud edges to a
+dummy for testing. Sending an IP below and calling it back looks like this...
 
 ```shell
 # raise the underworlds
