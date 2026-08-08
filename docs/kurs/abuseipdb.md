@@ -104,10 +104,10 @@ publish.
 ## self_heal
 
 There is nothing on the AbuseIPDB side to establish, so there is
-nothing to repair. `check` re-runs the same credential probe `init`
-does, which catches a revoked or expired key, but a failure has no
-setup to rebuild — the re_init that follows just probes again. Treat a
-kur stuck failing `check` as a credentials problem, not a firewall one.
+nothing to repair — the re_init after a failed `check` just probes
+again. `check` re-runs init's credential probe (catching a revoked or
+expired key), so a kur stuck failing it has a credentials problem,
+not a firewall one.
 
 ## Gotchas
 

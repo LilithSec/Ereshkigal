@@ -60,9 +60,8 @@ itself, you want a real backend or the `shell` one.
 - The kur-level machinery all still works for real: sentences expire
   via the sweeper, the tablet is written and reloaded across
   restarts, `banned`/`status`/`flush`/`re_init` behave exactly as
-  they would over a real firewall. That is what makes it useful — you
-  can exercise the whole manager/kur/client stack, timed bans
-  included, with zero risk.
+  they would over a real firewall — the whole manager/kur/client
+  stack, exercised with zero risk.
 - It is also handy as a gate member while wiring up an integration:
   point the integration at a gate whose members are dummies, watch
   `banned` to confirm the right IPs arrive, then swap the members'

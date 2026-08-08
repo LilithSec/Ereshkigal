@@ -56,12 +56,10 @@ ereshkigal unban 1.2.3.4    # each kur is checked and the IP released wherever i
 ereshkigal unban --all      # empty every underworld (flush)
 ```
 
-Note the asymmetry: `ban` and `cidr-ban` take `--kur` to aim at one
-underworld, but `unban` and `cidr-unban` have no such option and never
-needed one. They always ask every kur whether it is holding the
-address and release it wherever it actually is, which is why the
-response reports `was_banned` per kur. `ereshkigal unban --kur sshd`
-is an error, not a narrower unban.
+`ban` and `cidr-ban` take `--kur` to aim at one underworld; `unban`
+and `cidr-unban` never needed the option — they ask every kur and
+release the address wherever it is actually held. `ereshkigal unban
+--kur sshd` is an error, not a narrower unban.
 
 Sentences default per the config layering (request > kur > global >
 600 seconds). Banning an IP already below just refreshes its sentence.

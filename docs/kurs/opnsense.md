@@ -31,8 +31,7 @@ secret = "someAPIsecret"
 
 - [LWP::UserAgent](https://metacpan.org/pod/LWP::UserAgent), plus
   [LWP::Protocol::https](https://metacpan.org/pod/LWP::Protocol::https)
-  for the default https scheme. Both are only loaded at run time, so
-  they are only needed on hosts actually running this kur.
+  for the default https scheme — loaded only at runtime.
 
 ## Settings
 

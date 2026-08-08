@@ -108,8 +108,8 @@ driving the socket from your own integrations.
 
 ## Sentences and the sweeper
 
-Every ban carries a term, the resolved `ban_time`, although a `0` means
-eternal residence. Each kur runs a sweeper, a once-a-second check
+Every ban carries a term, the resolved `ban_time`; `0` means eternal
+residence. Each kur runs a sweeper, a once-a-second check
 that releases any soul whose sentence has been served: the IP is
 unbanned from the backend, dropped from the books, and counted in the
 `expired` stat (`cidr_expired` for ranges). Re-banning an IP that is
@@ -159,8 +159,7 @@ Unbans still owed to the firewall keep their own pair,
 owed, since when, how many times it has been asked for, when it is
 next due, and where the backoff had got to. These carry absolute
 times rather than a remaining figure, as a debt has no sentence to
-re-anchor and a `next_try` left in the past simply means it is due at
-once. A kur owing nothing has no retry tablet at all, not even a
+re-anchor and a `next_try` left in the past means it is due at once. A kur owing nothing has no retry tablet at all, not even a
 header-only one.
 
 A tablet is re-written:

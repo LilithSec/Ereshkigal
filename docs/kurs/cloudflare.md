@@ -46,11 +46,9 @@ and DELETEs it.
 
 ## Requirements
 
-- `LWP::UserAgent` and `LWP::Protocol::https` installed — loaded only
-  at runtime, so they are needed only if this backend is actually
-  used.
-- Credentials (above), and outbound HTTPS to
-  `api.cloudflare.com`.
+- `LWP::UserAgent` and `LWP::Protocol::https` — loaded only at
+  runtime.
+- Credentials (above), and outbound HTTPS to `api.cloudflare.com`.
 
 ## Settings
 
