@@ -34,7 +34,7 @@ Inside a `[kur.<name>]` hash...
 
 | key             | what                                                                     |
 |-----------------|--------------------------------------------------------------------------|
-| `backend`       | required unless `fan_out` is set; which of the 36 Net::Firewall::BlockerHelper backends this underworld drives — [kurs](kurs.md) names them all, one page each |
+| `backend`       | required unless `fan_out` is set; which of the 37 Net::Firewall::BlockerHelper backends this underworld drives — [kurs](kurs.md) names them all, one page each |
 | `fan_out`       | array of other kur names, in place of `backend`; makes this a gate (see below) |
 | `ports`         | array of ports to block for; all if unset                                |
 | `protocols`     | array of protocols to block for; backend-dependent default if unset      |
@@ -106,11 +106,12 @@ enable_cidr = false         # ...but not through this one
 
 Enabling it is only half the story — the backend has to be able to
 carry ranges. Table and set based backends (`pf`, `ipfw`, `ufw`,
-`npf`, `linux_ip_route`, `shorewall`, and most of the appliance and cloud
-backends) can; `iptables`, `nftables`, `firewalld`, `xdp`,
-`hosts_deny`, `dns_rpz`, `nsupdate`, `abuseipdb`, and `netscaler` can
-not. A kur that has `enable_cidr` set on a backend that cannot carry
-ranges logs a warning at startup and refuses range commands.
+`npf`, `linux_ip_route`, `shorewall`, `openwrt`, and most of the
+appliance and cloud backends) can; `iptables`, `nftables`,
+`firewalld`, `xdp`, `hosts_deny`, `dns_rpz`, `nsupdate`, `abuseipdb`,
+and `netscaler` can not. A kur that has `enable_cidr` set on a
+backend that cannot carry ranges logs a warning at startup and
+refuses range commands.
 
 `cidr_silent_drop` decides how such a kur — CIDR off, or a backend that
 cannot oblige — answers a range command. Off (the default), it returns
@@ -153,6 +154,10 @@ reaching the backend as a stringified ref.
 - **xdp** — `interfaces` (required), `mode` (`src`/`dst`),
   `xdp_mode`, `xdp_filter_cmd`.
 - **hosts_deny** — `file`, `daemon`.
+- **openwrt** — `type` (`drop`/`reject`), `zone` (the rules' `src`),
+  `reorder`, `kill` (conntrack on the router); remote mode adds
+  `host`, `user`, `password`, `http_proto`, `http_port`, `timeout`,
+  `insecure`. Unset `host` drives the local machine instead.
 - **routeros** — `host` (required), `user`, `ssh_cmd`, `ssh_port`,
   `identity`, `list4`/`list6`, `action`.
 - **routeros_api** — `host`+`user`+`password` (required), `scheme`,

@@ -9,9 +9,10 @@ just handling the FW stuff and not log stuff. An `ereshkigal` manager daemon rul
 every `kur` beneath it, each kur an underworld of its own holding the IPs banished to
 it. Inside each sits a single
 [Net::Firewall::BlockerHelper](https://metacpan.org/pod/Net::Firewall::BlockerHelper)
-instance, which does the actual talking to the firewall — one of 36 backends, from local
-packet filters (pf, ipfw, iptables, nftables...) through network gear and cloud edges to a
-dummy for testing. Sending an IP below and calling it back looks like this...
+instance, which does the actual talking to the firewall — one of 37 backends, from local
+packet filters (pf, ipfw, iptables, nftables...) through network gear (OpenWrt, MikroTik,
+OPNsense...) and cloud edges to a dummy for testing. Sending an IP below and calling it
+back looks like this...
 
 ```shell
 # raise the underworlds

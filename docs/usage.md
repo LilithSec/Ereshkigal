@@ -156,9 +156,10 @@ and `re-init` settles the lot.
 ## Rebuilding a trampled setup
 
 When something outside Ereshkigal drops the rules — a `shorewall
-restart`, a `pf -F all`, a firewalld reload, an ipset flushed by hand —
-the kur's book still knows who should be down there. `re-init` tears
-the setup down and rebuilds it from that book:
+restart`, a `pf -F all`, a firewalld reload, an ipset flushed by hand,
+an OpenWrt router rebooted — the kur's book still knows who should be
+down there. `re-init` tears the setup down and rebuilds it from that
+book:
 
 ```shell
 ereshkigal re-init             # every kur rebuilds

@@ -85,6 +85,40 @@ that) until an explicit `ereshkigal unban` / `ereshkigal cidr-unban`.
 A range is stored as its network address, so `ereshkigal cidr-unban
 203.0.113.0/24` releases it however the ban was first spelled.
 
+## An underworld on the edge router
+
+OpenWrt ships no perl, so the kur lives on a host beside the router
+and drives fw4 over ubus. Set the router up first — the packages, the
+rpcd ACL, and a login pointed at it, all in [openwrt](kurs/openwrt.md)
+— then:
+
+```toml
+[kur.wan-ssh]
+backend     = "openwrt"
+ports       = [ "22" ]
+protocols   = [ "tcp" ]
+enable_cidr = true
+
+[kur.wan-ssh.options]
+host     = "192.0.2.1"
+user     = "blocker"
+password = "hunter2"
+zone     = "wan"        # '*', the default, is every zone
+kill     = 1            # wants the conntrack package on the router
+```
+
+```shell
+ereshkigal ban      --kur wan-ssh 203.0.113.7
+ereshkigal cidr-ban --kur wan-ssh 203.0.113.0/24
+```
+
+Both land in the router's nftables sets at once, and neither is
+written to its flash — the tablet is what carries them across a
+restart of either end. Restarting the firewall or rebooting the router
+empties those sets; `self_heal` catches that before the next ban and
+rebuilds from the book, and `ereshkigal re-init wan-ssh` does the same
+on demand.
+
 ## Raising and tearing down an underworld at runtime
 
 ```shell

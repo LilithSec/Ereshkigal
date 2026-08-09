@@ -44,7 +44,7 @@ exactly one thing, and this is all of them.
           v                       v
      Net::Firewall::         Net::Firewall::
      BlockerHelper           BlockerHelper
-     (one of 36 backends:    (one of 36 backends:
+     (one of 37 backends:    (one of 37 backends:
       pf, iptables, ...)      pf, iptables, ...)
 ```
 

@@ -61,8 +61,8 @@ established before the ban keep right on talking from the underworld.
 An attacker whose brute-force succeeded before the ban landed keeps
 their shell.
 
-The local packet-filter backends (`pf`, `ipfw`, `iptables`,
-`nftables`, `firewalld`, `ufw`) have a `kill` option that severs
+The packet-filter backends (`pf`, `ipfw`, `iptables`, `nftables`,
+`firewalld`, `ufw`, `openwrt`) have a `kill` option that severs
 those remaining ties to the world above, and for ban-on-abuse use you
 almost certainly want it on where it exists:
 
@@ -80,6 +80,11 @@ kill = 1
 - **ufw** — `kill` names the tool rather than taking a flag:
   `"ss"` severs the sockets with `ss -K`, `"conntrack"` deletes the
   conntrack state as above.
+- **openwrt** — `kill = 1` runs conntrack(8) on the router, which
+  OpenWrt does not install by default. Its exit status is ignored, so
+  a missing `conntrack` package (or, in remote mode, an ACL that does
+  not allow it) is a silent no-op rather than an error — verify it
+  rather than assume it.
 
 All of them default to off, matching the underlying tools — so this
 is an explicit choice you have to make per kur. Each kur's page under
