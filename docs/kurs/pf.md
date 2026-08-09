@@ -97,16 +97,16 @@ ignored.
 
 With `A = pfctl -a <prefix>/<name>` and `T = <prefix>_<name>`:
 
-| operation  | commands                                                                                       |
-|------------|--------------------------------------------------------------------------------------------------|
+| operation  | commands                                                                                                                                                        |
+|------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `init`     | cleanup (failures ok): `A -t T -T flush`, `A -t T -T kill`, `A -F rules`; then (fatal): `echo 'table <T> persist counters' \| A -f-`, `echo '<rules>' \| A -f-` |
-| `ban`      | `A -t T -T add <ip>`, then the kill commands if enabled                                        |
-| `unban`    | `A -t T -T delete <ip>`                                                                        |
-| `list`     | no command — the kur's own ban book                                                            |
-| `check`    | `A -t T -T show` must exit 0, and `A -sr` must produce output                                  |
-| `flush`    | `A -t T -T flush`                                                                              |
-| `re_init`  | teardown (best effort), init, then re-add every banned IP                                      |
-| `teardown` | `A -t T -T flush`, `A -t T -T kill`, `A -F rules`                                              |
+| `ban`      | `A -t T -T add <ip>`, then the kill commands if enabled                                                                                                         |
+| `unban`    | `A -t T -T delete <ip>`                                                                                                                                         |
+| `list`     | no command — the kur's own ban book                                                                                                                             |
+| `check`    | `A -t T -T show` must exit 0, and `A -sr` must produce output                                                                                                   |
+| `flush`    | `A -t T -T flush`                                                                                                                                               |
+| `re_init`  | teardown (best effort), init, then re-add every banned IP                                                                                                       |
+| `teardown` | `A -t T -T flush`, `A -t T -T kill`, `A -F rules`                                                                                                               |
 
 Everything is scoped to the anchor — `-F rules` here flushes only the
 anchor's rules, never the main ruleset.

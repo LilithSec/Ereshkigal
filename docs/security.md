@@ -13,16 +13,14 @@ runs as, and that is deliberately not configurable — read on.
 
 ## Neti at the gate: the enable_auth trust model
 
-With `enable_auth = true`, the manager demands that every connection
-prove its identity before any command is honored — Neti, the
-gatekeeper of the underworld, at the door. Mechanically this is the
-POE::Component::Server::JSONUnix ownership challenge: the server
-hands the client a random cookie and a directory; the client writes
-the cookie to a new file there; the server stats the file. Since the
-kernel assigns file ownership from the writing process's UID, a
-correctly-written cookie file proves which unix user is on the other
-end. `Ereshkigal::Client` (and therefore the CLI) completes this
-transparently.
+With `enable_auth = true`, the manager demands that every connection prove its identity
+before any command is honored — Neti, the gatekeeper of the underworld, at the
+door. Mechanically this is the POE::Component::Server::JSONUnix ownership challenge if the
+kernel does not support peer cred on for unix sockets: the server hands the client a
+random cookie and a directory; the client writes the cookie to a new file there; the
+server stats the file. Since the kernel assigns file ownership from the writing process's
+UID, a correctly-written cookie file proves which unix user is on the other
+end. `Ereshkigal::Client` (and therefore the CLI) completes this transparently.
 
 What it proves: the unix UID of the connecting process. What it does
 not prove: anything about the process beyond that — any process of
@@ -96,14 +94,14 @@ that kur blocks.
 The pf/ipfw/iptables backends need root, so in practice the manager
 and its kurs run as root. Consequences:
 
-- `ereshkigal.toml` must be owned by root and not group- or
-  world-writable. It names `kur_bin` — the program the manager execs —
+- `ereshkigal.toml` must be owned by root and not group or
+  world-writable. It names `kur_bin`, the program the manager execs,
   so write access to the config is code execution as root.
-- The same goes for the `kur_bin` itself and the directories on its
-  path.
-- The manager socket's group (`socket_group`) is effectively "may
-  manipulate the firewall"; with `enable_auth` off it is the whole
-  story. Treat membership in that group accordingly.
+- The same goes for the `kur_bin` itself and the directories on its path.
+- The manager socket's group (`socket_group`) is effectively "may manipulate the
+  firewall", with `enable_auth` off it is the full administrative access. Treat membership
+  in that group accordingly.
+  
 
 ## Where the gate leaves its cookies
 

@@ -32,21 +32,21 @@ Kur sockets are always mode 0600 — that is not configurable, and
 
 Inside a `[kur.<name>]` hash...
 
-| key                | what                                                                            |
-|--------------------|---------------------------------------------------------------------------------|
-| `backend`          | required unless `fan_out` is set; see [kurs](kurs.md) for more info             |
-| `fan_out`          | array of other kur names, in place of `backend`; makes this a gate (see below)  |
-| `ports`            | array of ports to block for; all if unset                                       |
-| `protocols`        | array of protocols to block for; backend-dependent default if unset             |
-| `prefix`           | rule/table/chain name prefix, default `kur`                                     |
-| `self_heal`        | verify and re-init the firewall setup before each ban/unban, default 1          |
-| `ban_time`         | this underworld's default sentence, overriding the top level one                |
-| `checkpoint`       | this underworld's tablet recopy interval, overriding the top level one          |
-| `enable_cidr`      | whether this underworld banishes ranges, overriding the top level one           |
-| `cidr_silent_drop` | this underworld's drop-vs-error handling for CIDR, overriding the top level one |
-| `options`          | a table of backend specific options, passed through                             |
-| `authed_users`     | users granted access to this kur, expanding the global list                     |
-| `authed_groups`    | groups granted access to this kur, expanding the global list                    |
+| key                | what                                                                              |
+|--------------------|-----------------------------------------------------------------------------------|
+| `backend`          | required unless `fan_out` is set; see [kurs](kurs.md) for more info               |
+| `fan_out`          | array of other kur names, in place of `backend`; makes this a gate (see below)    |
+| `ports`            | array of ports to block for; all if unset                                         |
+| `protocols`        | array of protocols to block for; backend-dependent default if unset               |
+| `prefix`           | rule/table/chain name prefix, default `kur`                                       |
+| `self_heal`        | verify and re-init the firewall setup before each ban/unban, default 1            |
+| `ban_time`         | this underworld's default sentence, overriding the top level one                  |
+| `checkpoint`       | this underworld's tablet recopy interval, overriding the top level one            |
+| `enable_cidr`      | whether this underworld banishes ranges, overriding the top level one             |
+| `cidr_silent_drop` | this underworld's drop-vs-error handling for CIDR, overriding the top level one   |
+| `options`          | a hash of backend specific options; see each backend's page under [kurs](kurs.md) |
+| `authed_users`     | users granted access to this kur, expanding the global list                       |
+| `authed_groups`    | groups granted access to this kur, expanding the global list                      |
 
 ## Gates — fan_out kurs
 
@@ -124,108 +124,23 @@ rest souring the response.
 Single IP `ban`/`unban` are unaffected by either toggle, and
 `unban --all` empties ranges alongside single IPs regardless.
 
-## Backend options
-
-The `[kur.<name>.options]` table is handed to the backend unchecked.
-[kurs](kurs.md) links a detail page per backend covering every
-option and the host setup each needs; the short version...
-
-Values must be plain scalars, with one exception: `interfaces`, which
-the xdp backend wants as an array, may be given as one. Any other
-array or table valued option is refused at config load rather than
-reaching the backend as a stringified ref.
-
-- **pf** — `kill` (kill existing states for a banned IP; see
-  [security](security.md), you almost certainly want this on).
-- **ipfw** — `rule` (rule number, unique per kur), `type`
-  (`deny`/`unreach`/`unreach6`), `unreach`/`unreach6` (the reject
-  codes), `kill` (tcpdrop existing TCP connections).
-- **iptables** — `type` (`drop`/`reject`/`tarpit`/`delude`),
-  `tarpit_mode`, `kill` (drop existing conntrack state).
-- **nftables** — `type` (`drop`/`reject`), `priority` (base chain
-  priority), `kill` (conntrack).
-- **firewalld** — `type` (`drop`/`reject`), `chain` (direct interface
-  chain), `kill` (conntrack).
-- **ufw** — `type` (`deny`/`reject`), `kill` (`''`/`ss`/`conntrack`).
-- **shorewall** — `type` (`drop`/`reject`), `shorewall_cmd`,
-  `shorewall6_cmd`.
-- **npf** — `table` (the npf table, pre-declared in npf.conf).
-- **linux_ip_route** — `blocktype` (`blackhole`/`unreachable`/`prohibit`).
-- **xdp** — `interfaces` (required), `mode` (`src`/`dst`),
-  `xdp_mode`, `xdp_filter_cmd`.
-- **hosts_deny** — `file`, `daemon`.
-- **openwrt** — `type` (`drop`/`reject`), `zone` (the rules' `src`),
-  `reorder`, `kill` (conntrack on the router); remote mode adds
-  `host`, `user`, `password`, `http_proto`, `http_port`, `timeout`,
-  `insecure`. Unset `host` drives the local machine instead.
-- **routeros** — `host` (required), `user`, `ssh_cmd`, `ssh_port`,
-  `identity`, `list4`/`list6`, `action`.
-- **routeros_api** — `host`+`user`+`password` (required), `scheme`,
-  `insecure`, `list4`/`list6`, `timeout`.
-- **opnsense** — `host`+`key`+`secret` (required), `alias`,
-  `scheme`, `insecure`, `timeout`.
-- **pfsense** — `host`+`key` (required), `alias`, `timeout`,
-  `insecure`.
-- **vyos** — `host`+`key` (required), `group`, `timeout`,
-  `insecure`.
-- **panos** — `host`+`key` (required), `tag`, `vsys`, `scheme`,
-  `insecure`, `timeout`.
-- **fortigate** — `host`+`token` (required), `group4`/`group6`,
-  `vdom`, `scheme`, `insecure`, `timeout`.
-- **cisco_fmc** — `host`+`user`+`password`+`group_id` (required),
-  `group_name`, `domain`, `timeout`, `insecure`; changes need an FMC
-  deployment to enforce.
-- **checkpoint** — `host`+`user`+`password` (required), `group`,
-  `timeout`, `insecure`; publishes but does not install-policy.
-- **juniper_srx** — `host`+`user`+`password` (required),
-  `address_set`, `timeout`, `insecure`; commits per change.
-- **f5_bigip** — `host`+`user`+`password` (required), `name`,
-  `partition`, `timeout`, `insecure`.
-- **netscaler** — `host`, `user`+`pass` or `auth`, `dataset`,
-  `scheme`, `ssl_verify`, `timeout`.
-- **bgp_rtbh** — `driver` (`exabgp`/`gobgp`/`frr`), `announce_type`
-  (`rtbh`/`flowspec`), `community`, `next_hop`/`next_hop6`,
-  `mask4`/`mask6`, `extra`, `exabgpcli_cmd`, `gobgp_cmd`,
-  `vtysh_cmd`.
-- **cloudflare** — `token` or `email`+`key`, `zone`, `mode`, `notes`,
-  `timeout`.
-- **fastly** — `token`+`service`+`acl` (required), `timeout`,
-  `insecure`.
-- **akamai** — `host`+`client_token`+`client_secret`+`access_token`+
-  `network_list_id` (required), `timeout`, `insecure`; does not
-  activate the list.
-- **aws_wafv2** — `name4`+`id4` and/or `name6`+`id6`, `scope`,
-  `region`, `aws_cmd`.
-- **cloud_armor** — `policy` (required), `priority`, `project`,
-  `gcloud_cmd`; max 10 banned IPs per rule.
-- **azure** — `resource_group`+`nsg`+`rule` (required),
-  `subscription`, `az_cmd`.
-- **nsupdate** — `domain`+`keyfile` (required), `ttl`, `rdata`,
-  `nsupdate`.
-- **dns_rpz** — `zone`+`keyfile` (required), `trigger`
-  (`client-ip`/`ip`), `server`, `ttl`, `nsupdate`.
-- **abuseipdb** — `key` (required), `categories`, `comment`,
-  `timeout`; reporting only, blocks nothing itself.
-- **file_reload** — `file` (required), `format`, `header`, `footer`,
-  `reload`, `check`, `remove_on_teardown`, `blank_reload_error`.
-- **shell** — `init`, `teardown`, `ban`, `unban` (required commands),
-  `check`, `flush` (optional).
-- **dummy** — takes none; an underworld of pure imagination that just
-  remembers what it was told, for testing.
-
 ## A complete example
 
 ```toml
 # the world above
 socket_group = "wheel"      # who may speak to the manager...
-socket_mode  = "0660"       # ...via group membership on the socket
+# 0660 would normally be better, but in this example
+# involves multiple groups having access
+socket_mode  = "0666"       # ...via group membership on the socket
 ban_time     = 600          # ten minute sentences unless told otherwise
 checkpoint   = 60           # recopy the tablets every minute
 
 # Neti at the gate... identity checks on top of the socket perms
-enable_auth   = false
-#authed_users  = [ "zane" ]
-#authed_groups = [ "wheel" ]
+enable_auth   = true
+# Neti allows the user admin to access everything
+authed_users  = [ "admin" ]
+# Neti allows all users of the group wheel to access everything
+authed_groups = [ "wheel" ]
 
 # the sshd underworld... hour long sentences, and sever the states of
 # anyone sent below
@@ -238,14 +153,24 @@ ban_time  = 3600
 [kur.sshd.options]
 kill = 1
 
-# the mail underworld, on the defaults
+# the smtp underworld
 [kur.smtp]
 backend   = "pf"
 ports     = [ "25", "465", "587" ]
 protocols = [ "tcp" ]
 
-[kur.smtp.options]
-kill = 1
+# the web underworld
+[kur.web]
+backend   = "pf"
+ports     = [ "80", "443" ]
+protocols = [ "tcp" ]
+# Neti allows all members of the www access to this underworld...
+# meaning if your webapps can manage their own bans
+authed_groups = [ "www" ]
+
+[kur.web.options]
+kill = 0
+
 
 # eternal residence for the manually curated
 [kur.blocklist]
