@@ -5,22 +5,22 @@
 The docs speak in the underworld's terms throughout. Each one means
 exactly one thing, and this is all of them.
 
-| the word                 | the machinery                                          |
-|--------------------------|--------------------------------------------------------|
+| the word                 | the machinery                                           |
+|--------------------------|---------------------------------------------------------|
 | the world above          | the CLI, your integrations, anything outside the daemon |
-| a kur                    | one underworld: a `kur` process wrapping one backend   |
-| a gate                   | a `fan_out` kur, one name opening onto several others  |
-| Neti                     | the `enable_auth` identity check on the manager socket |
-| to banish, to send below | to ban                                                 |
-| to call back             | to unban                                               |
-| a sentence               | a ban's `ban_time`, in seconds                         |
-| to cool a sentence       | to let one run out on its own, as the sweeper does     |
-| eternal residence        | `ban_time = 0`, a ban that never expires               |
-| the sweeper              | the once-a-second loop that releases served sentences  |
-| the ban book             | a kur's in-memory record of who is below               |
-| a clay tablet            | that record on disk, as CSV                            |
-| the rolls                | what `banned` prints                                   |
-| a debt                   | an unban the firewall would not take, still owed to it |
+| a kur                    | one underworld: a `kur` process wrapping one backend    |
+| a gate                   | a `fan_out` kur, one name opening onto several others   |
+| Neti                     | the `enable_auth` identity check on the manager socket  |
+| to banish, to send below | to ban                                                  |
+| to call back             | to unban                                                |
+| a sentence               | a ban's `ban_time`, in seconds                          |
+| to cool a sentence       | to let one run out on its own, as the sweeper does      |
+| eternal residence        | `ban_time = 0`, a ban that never expires                |
+| the sweeper              | the once-a-second loop that releases served sentences   |
+| the ban book             | a kur's in-memory record of who is below                |
+| a clay tablet            | that record on disk, as CSV                             |
+| the rolls                | what `banned` prints                                    |
+| a debt                   | an unban the firewall would not take, still owed to it  |
 
 ## The shape of it
 
@@ -58,17 +58,17 @@ that need it and carries their replies back.
 
 ## What lives where
 
-| path                                   | what                                             |
-|----------------------------------------|--------------------------------------------------|
-| `/usr/local/etc/ereshkigal.toml`       | the config                                       |
-| `/var/run/ereshkigal/socket`           | the manager socket (mode 0660, configured group) |
-| `/var/run/ereshkigal/pid`              | the manager PID                                  |
-| `/var/run/ereshkigal/kur/<name>.sock`  | a kur's socket (always 0600)                     |
-| `/var/run/ereshkigal/kur/<name>.pid`   | a kur's PID                                      |
-| `/var/cache/ereshkigal/kur.<name>.csv` | a kur's ban tablet                               |
-| `/var/cache/ereshkigal/kur.<name>.cidr.csv` | its range ban tablet, when it carries any   |
-| `/var/cache/ereshkigal/kur.<name>.retry.csv` | unbans still owed to the firewall, when any |
-| `/var/cache/ereshkigal/kur.<name>.cidr.retry.csv` | the range equivalent                   |
+| path                                              | what                                             |
+|---------------------------------------------------|--------------------------------------------------|
+| `/usr/local/etc/ereshkigal.toml`                  | the config                                       |
+| `/var/run/ereshkigal/socket`                      | the manager socket (mode 0660, configured group) |
+| `/var/run/ereshkigal/pid`                         | the manager PID                                  |
+| `/var/run/ereshkigal/kur/<name>.sock`             | a kur's socket (always 0600)                     |
+| `/var/run/ereshkigal/kur/<name>.pid`              | a kur's PID                                      |
+| `/var/cache/ereshkigal/kur.<name>.csv`            | a kur's ban tablet                               |
+| `/var/cache/ereshkigal/kur.<name>.cidr.csv`       | its range ban tablet, when it carries any        |
+| `/var/cache/ereshkigal/kur.<name>.retry.csv`      | unbans still owed to the firewall, when any      |
+| `/var/cache/ereshkigal/kur.<name>.cidr.retry.csv` | the range equivalent                             |
 
 The run and cache base dirs are configurable; the layout under them is
 not.
@@ -153,14 +153,12 @@ eternal). Range bans, when a kur carries any, keep to a sibling
 `kur.<name>.cidr.csv` of the same shape, so the single IP tablet is
 untouched by them.
 
-Unbans still owed to the firewall keep their own pair,
-`kur.<name>.retry.csv` and `kur.<name>.cidr.retry.csv`, of
-`ip,first_tried,last_tried,times_tried,next_try,delay` — what is
-owed, since when, how many times it has been asked for, when it is
-next due, and where the backoff had got to. These carry absolute
-times rather than a remaining figure, as a debt has no sentence to
-re-anchor and a `next_try` left in the past means it is due at once. A kur owing nothing has no retry tablet at all, not even a
-header-only one.
+Unbans still owed to the firewall keep their own pair, `kur.<name>.retry.csv` and
+`kur.<name>.cidr.retry.csv`, of `ip,first_tried,last_tried,times_tried,next_try,delay` —
+what is owed, since when, how many times it has been asked for, when it is next due, and
+where the backoff had got to. These carry absolute times rather than a remaining figure,
+as a debt has no sentence to re-anchor and a `next_try` left in the past means it is due
+at once. A kur owing nothing has no retry tablet at all, not even a header-only one.
 
 A tablet is re-written:
 

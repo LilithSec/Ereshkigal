@@ -8,22 +8,22 @@ named for the hash — the hash at `kur.sshd` is the kur instance
 
 ## Manager settings
 
-| key             | default                       | what                                                        |
-|-----------------|-------------------------------|-------------------------------------------------------------|
-| `socket_group`  | root's default group          | group ownership of the manager socket                       |
-| `socket_mode`   | `"0660"`                      | perms on the manager socket, as a string, processed via oct |
-| `run_base_dir`  | `/var/run/ereshkigal`         | sockets and PID files live under here                       |
-| `cache_base_dir`| `/var/cache/ereshkigal`       | the clay tablets (ban state CSVs) live here                 |
-| `kur_bin`       | `kur`                         | the kur bin the manager spawns                              |
-| `timeout`       | `30`                          | seconds the manager waits on a kur socket                   |
-| `ban_time`      | `600`                         | seconds a ban lasts; `0` = eternal residence                |
-| `checkpoint`    | `60`                          | seconds between tablet recopies; `0` = mutations/stop only  |
-| `enable_cidr`   | `false`                       | whether whole ranges may be banished — see below            |
-| `cidr_silent_drop`| `false`                     | drop rather than error CIDR commands where CIDR is unavailable |
-| `enable_auth`   | `false`                       | Neti at the gate — see [security](security.md)           |
-| `authed_users`  | `[]`                          | users with global access (with enable_auth)                 |
-| `authed_groups` | `[]`                          | groups with global access (with enable_auth)                |
-| `auth_temp_dir` | system tmpdir                 | where the auth challenge cookie files go                    |
+| key                | default                 | what                                                           |
+|--------------------|-------------------------|----------------------------------------------------------------|
+| `socket_group`     | root's default group    | group ownership of the manager socket                          |
+| `socket_mode`      | `"0660"`                | perms on the manager socket, as a string, processed via oct    |
+| `run_base_dir`     | `/var/run/ereshkigal`   | sockets and PID files live under here                          |
+| `cache_base_dir`   | `/var/cache/ereshkigal` | the clay tablets (ban state CSVs) live here                    |
+| `kur_bin`          | `kur`                   | the kur bin the manager spawns                                 |
+| `timeout`          | `30`                    | seconds the manager waits on a kur socket                      |
+| `ban_time`         | `600`                   | seconds a ban lasts; `0` = eternal residence                   |
+| `checkpoint`       | `60`                    | seconds between tablet recopies; `0` = mutations/stop only     |
+| `enable_cidr`      | `false`                 | whether whole ranges may be banished — see below               |
+| `cidr_silent_drop` | `false`                 | drop rather than error CIDR commands where CIDR is unavailable |
+| `enable_auth`      | `false`                 | Neti at the gate — see [security](security.md)                 |
+| `authed_users`     | `[]`                    | users with global access (with enable_auth)                    |
+| `authed_groups`    | `[]`                    | groups with global access (with enable_auth)                   |
+| `auth_temp_dir`    | system tmpdir           | where the auth challenge cookie files go                       |
 
 Kur sockets are always mode 0600 — that is not configurable, and
 [security](security.md) explains why it must stay that way.
@@ -32,21 +32,21 @@ Kur sockets are always mode 0600 — that is not configurable, and
 
 Inside a `[kur.<name>]` hash...
 
-| key             | what                                                                     |
-|-----------------|--------------------------------------------------------------------------|
-| `backend`       | required unless `fan_out` is set; which of the 37 Net::Firewall::BlockerHelper backends this underworld drives — [kurs](kurs.md) names them all, one page each |
-| `fan_out`       | array of other kur names, in place of `backend`; makes this a gate (see below) |
-| `ports`         | array of ports to block for; all if unset                                |
-| `protocols`     | array of protocols to block for; backend-dependent default if unset      |
-| `prefix`        | rule/table/chain name prefix, default `kur`                              |
-| `self_heal`     | verify and re-init the firewall setup before each ban/unban, default 1   |
-| `ban_time`      | this underworld's default sentence, overriding the top level one         |
-| `checkpoint`    | this underworld's tablet recopy interval, overriding the top level one   |
-| `enable_cidr`   | whether this underworld banishes ranges, overriding the top level one    |
-| `cidr_silent_drop`| this underworld's drop-vs-error handling for CIDR, overriding the top level one |
-| `options`       | a table of backend specific options, passed through                      |
-| `authed_users`  | users granted access to this kur, expanding the global list              |
-| `authed_groups` | groups granted access to this kur, expanding the global list             |
+| key                | what                                                                            |
+|--------------------|---------------------------------------------------------------------------------|
+| `backend`          | required unless `fan_out` is set; see [kurs](kurs.md) for more info             |
+| `fan_out`          | array of other kur names, in place of `backend`; makes this a gate (see below)  |
+| `ports`            | array of ports to block for; all if unset                                       |
+| `protocols`        | array of protocols to block for; backend-dependent default if unset             |
+| `prefix`           | rule/table/chain name prefix, default `kur`                                     |
+| `self_heal`        | verify and re-init the firewall setup before each ban/unban, default 1          |
+| `ban_time`         | this underworld's default sentence, overriding the top level one                |
+| `checkpoint`       | this underworld's tablet recopy interval, overriding the top level one          |
+| `enable_cidr`      | whether this underworld banishes ranges, overriding the top level one           |
+| `cidr_silent_drop` | this underworld's drop-vs-error handling for CIDR, overriding the top level one |
+| `options`          | a table of backend specific options, passed through                             |
+| `authed_users`     | users granted access to this kur, expanding the global list                     |
+| `authed_groups`    | groups granted access to this kur, expanding the global list                    |
 
 ## Gates — fan_out kurs
 
