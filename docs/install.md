@@ -19,6 +19,25 @@ Package names are current as of writing. Anything marked `(cpanm)` —
 or missing from your release — installs cleanly from CPAN via
 [cpanminus](https://metacpan.org/pod/App::cpanminus).
 
+### For the HTTP API backends
+
+The backends that talk to a HTTP API load these at runtime, so nothing
+above pulls them in. Install them if a kur uses one of those.
+
+| CPAN module          | FreeBSD pkg           | Debian pkg                 |
+|----------------------|-----------------------|----------------------------|
+| LWP::UserAgent       | p5-libwww             | libwww-perl                |
+| LWP::Protocol::https | p5-LWP-Protocol-https | liblwp-protocol-https-perl |
+| JSON                 | p5-JSON               | libjson-perl               |
+
+- LWP::UserAgent, LWP::Protocol::https :: `abuseipdb`, `akamai`,
+  `checkpoint`, `cisco_fmc`, `cloudflare`, `f5_bigip`, `fastly`,
+  `fortigate`, `juniper_srx`, `netscaler`, `opnsense`, `panos`,
+  `pfsense`, `routeros_api`, `vyos`, and `openwrt` in remote mode.
+  LWP::Protocol::https is only needed when the connection is https.
+- JSON :: all of those bar `abuseipdb`, `juniper_srx`, `netscaler`, and
+  `panos`. It is not part of base perl; only JSON::PP is.
+
 ## From source
 
 From a checkout or an unpacked release tarball...

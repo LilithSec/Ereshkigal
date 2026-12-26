@@ -275,5 +275,3 @@ a much cheaper ban path.
   [`Net::Firewall::BlockerHelper::backends::openwrt`](https://metacpan.org/pod/Net::Firewall::BlockerHelper::backends::openwrt)
   has the full table, along with the backend's own account of the
   router-side setup.
-</content>
-</invoke>
