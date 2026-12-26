@@ -28,15 +28,12 @@ above pulls them in. Install them if a kur uses one of those.
 |----------------------|-----------------------|----------------------------|
 | LWP::UserAgent       | p5-libwww             | libwww-perl                |
 | LWP::Protocol::https | p5-LWP-Protocol-https | liblwp-protocol-https-perl |
-| JSON                 | p5-JSON               | libjson-perl               |
 
-- LWP::UserAgent, LWP::Protocol::https :: `abuseipdb`, `akamai`,
-  `checkpoint`, `cisco_fmc`, `cloudflare`, `f5_bigip`, `fastly`,
-  `fortigate`, `juniper_srx`, `netscaler`, `opnsense`, `panos`,
-  `pfsense`, `routeros_api`, `vyos`, and `openwrt` in remote mode.
-  LWP::Protocol::https is only needed when the connection is https.
-- JSON :: all of those bar `abuseipdb`, `juniper_srx`, `netscaler`, and
-  `panos`. It is not part of base perl; only JSON::PP is.
+They are for `abuseipdb`, `akamai`, `checkpoint`, `cisco_fmc`,
+`cloudflare`, `f5_bigip`, `fastly`, `fortigate`, `juniper_srx`,
+`netscaler`, `opnsense`, `panos`, `pfsense`, `routeros_api`, `vyos`, and
+`openwrt` in remote mode. LWP::Protocol::https is only needed when
+the connection is https.
 
 ## From source
 
