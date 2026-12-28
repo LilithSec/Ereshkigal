@@ -1,5 +1,9 @@
 Revision history for Ereshkigal
 
+0.0.3   ?/?
+        - Log by way of Log::Drek. Ereshkigal::LogDrek is removed.
+        - Now requires Perl 5.10, which Log::Drek does.
+
 0.0.2   2026-12-25/19:45
         - Require Net::Firewall::BlockerHelper 0.3.0, which fixes failed bans,
           unbans, and flushes being taken as done when retried.

@@ -7,6 +7,7 @@
 | App::Cmd                             | p5-App-Cmd      | libapp-cmd-perl      |
 | Error::Helper                        | p5-Error-Helper | (cpanm)              |
 | JSON::MaybeXS                        | p5-JSON-MaybeXS | libjson-maybexs-perl |
+| Log::Drek                            | (cpanm)         | (cpanm)              |
 | Net::Firewall::BlockerHelper         | (cpanm)         | (cpanm)              |
 | Net::Server (Net::Server::Daemonize) | p5-Net-Server   | libnet-server-perl   |
 | POE                                  | p5-POE          | libpoe-perl          |
@@ -52,7 +53,7 @@ make install
 ```shell
 pkg install p5-App-Cmd p5-Error-Helper p5-JSON-MaybeXS p5-Net-Server \
     p5-POE p5-Regexp-IPv6 p5-App-cpanminus
-cpanm TOML::Tiny Regexp::IPv4 Net::Firewall::BlockerHelper \
+cpanm TOML::Tiny Log::Drek Regexp::IPv4 Net::Firewall::BlockerHelper \
     POE::Component::Server::JSONUnix
 ```
 
@@ -62,7 +63,7 @@ cpanm TOML::Tiny Regexp::IPv4 Net::Firewall::BlockerHelper \
 apt-get install libapp-cmd-perl libjson-maybexs-perl libnet-server-perl \
     libpoe-perl libregexp-ipv6-perl libtoml-tiny-perl cpanminus \
     build-essential
-cpanm Error::Helper Regexp::IPv4 Net::Firewall::BlockerHelper \
+cpanm Error::Helper Log::Drek Regexp::IPv4 Net::Firewall::BlockerHelper \
     POE::Component::Server::JSONUnix
 ```
 

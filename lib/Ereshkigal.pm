@@ -10,7 +10,7 @@ use POE::Component::Server::JSONUnix ();
 use TOML::Tiny                       qw( from_toml );
 use Ereshkigal::Client               ();
 use Ereshkigal::IP                   qw( normalize_ip normalize_cidr );
-use Ereshkigal::LogDrek              qw( log_drek );
+use Log::Drek 'log_drek', { ident => 'ereshkigal' };
 
 =head1 NAME
 
@@ -18,11 +18,11 @@ Ereshkigal - Handle firewall or similar bans.
 
 =head1 VERSION
 
-Version 0.0.2
+Version 0.0.3
 
 =cut
 
-our $VERSION = '0.0.2';
+our $VERSION = '0.0.3';
 
 =head1 SYNOPSIS
 

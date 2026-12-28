@@ -53,7 +53,7 @@ make install
 ```shell
 pkg install p5-App-Cmd p5-Error-Helper p5-JSON-MaybeXS p5-Net-Server \
     p5-POE p5-Regexp-IPv6 p5-App-cpanminus
-cpanm TOML::Tiny Net::Firewall::BlockerHelper \
+cpanm TOML::Tiny Log::Drek Net::Firewall::BlockerHelper \
     POE::Component::Server::JSONUnix Ereshkigal
 ```
 
@@ -66,7 +66,7 @@ A startup script for running at boot ships at
 apt-get install libapp-cmd-perl libjson-maybexs-perl libnet-server-perl \
     libpoe-perl libregexp-ipv6-perl libtoml-tiny-perl cpanminus \
     build-essential
-cpanm Error::Helper Net::Firewall::BlockerHelper \
+cpanm Error::Helper Log::Drek Net::Firewall::BlockerHelper \
     POE::Component::Server::JSONUnix Ereshkigal
 ```
 

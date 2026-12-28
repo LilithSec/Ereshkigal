@@ -7,8 +7,8 @@ use base 'Error::Helper';
 use POE;
 use POE::Component::Server::JSONUnix ();
 use Net::Firewall::BlockerHelper     ();
-use Ereshkigal::LogDrek              qw( log_drek );
-use Ereshkigal::IP                   qw( normalize_ip normalize_cidr );
+use Log::Drek 'log_drek', { ident => 'ereshkigal' };
+use Ereshkigal::IP qw( normalize_ip normalize_cidr );
 
 =head1 NAME
 
